@@ -1,0 +1,4 @@
+daf print_(hello_word):
+    print('hello')
+    print('word')
+print ('lasha lomii')

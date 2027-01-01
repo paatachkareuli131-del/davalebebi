@@ -1,155 +1,70 @@
+# 1.კომენტარის სახით თქვენი სიტყვებით ახსენით როგორ მუშაობს and, or და not-ის ლოგიკა
+# and — აბრუნებს True-ს მხოლოდ მაშინ, როცა ორივე (ან ყველა) პირობა ჭეშმარიტია (True).
+# or  — აბრუნებს True-ს, თუ მინიმუმ ერთი პირობა მაინც არის ჭეშმარიტი (True).
+# not — აბრუნებს საპირისპირო მნიშვნელობას: True-ს აქცევს False-ად, ხოლო False-ს — True-ად.
+# პრიორიტეტის რიგი: ჯერ ფრჩხილები (), შემდეგ not, შემდეგ and და ბოლოს or.
 
 
-#1. მომხმარებელს შემოაყვანინეთ: სახელი, გვარი და ასაკი. შეინახეთ 
-#ცვლადებში და დაპრინტეთ: "Hello, my name is [სახელი] [გვარი] 
-#and i am [ასაკი] years old"
+# 2.შექმენით ავტორიზაციის სისტემა: მომხამრებელს შემოაყვანინეთ username-ი და password-ი, შეამოწმეთ თუ username-ი 
+# უდრის: "admin"-ს და პაროლი უდრის: "admin123", მაშინ დაუპრინტეთ: "Login successful!" სხვა შემთხვევაში:
+#  "Login failed!"
+username = input("Enter username: ")
+password = input("Enter password: ")
 
-name=int(input("გამარჯობათ თხოვთ შეიყვანეთ თქვენი სახელი გვარი და ასაკი"))
-
-
-#2. მომხმარებელს შემოაყვანინეთ რამდენიმე პროდუქტის ფასები, შეინახეთ 
-# ცვლადებში, შექმენით ერთი ცვლადი total და გამოთვალეთ სულ რამდენი 
-# იქნება პროდუქტების ღირებულება საბოლოოდ დაპრინტეთ: "Total: [ჯამი]"
-
-Product=int(input("ჩაწერეთ ტქვენი პროდუქტი"))
-Total=int(input("ჩაწერეთ პროდუქტის ფასი"))
-
-Product=int(input("Total"))
-
-# 3. მომხმარებელს შემოაყვანინეთ ასაკი და წლების რაოდენობა, გამოთვალეთ 
-# თუ რამდენი წლის იქნება ის მომავალში და დაპრინტეთ: "In [წლები]
-#  years you will be [ჯამი] years old"
-
-years_old=int(input("years you will be"))
-
-# 4. მომხმარებელს შემოაყვანინეთ გავლილი მანძილი კილომეტრებში და 
-# დახარჯული დრო და გამოთვალეთ საშვალო სიჩქარე: მანძილი / დრო
-
-Time=int(input("Time"))
-Distance1=int(input("Distance1"))
-
-The_Road=int(input("Time/Distance"))
+if username == "admin" and password == "admin123":
+    print("Login successful!")
+else:
+    print("Login failed!")
 
 
-# 5. მანქანა 100 კილომეტრზე 8 ლიტრ ბენზინს მოიხმარს, მომხმარებელს
-#  შემოაყვანინეთ გასავლელი მანძილი კილომეტრებში და გამოთვალეთ რამდენი
-#   ლიტრი საწვავი დასჭირდება მანქანას: (მანძილი x 8) / 100
+# 3.  მომხმარებელს შემოაყვანინეთ ერთი კვირის დღე, თუ ეს დღე არის saturday ან sunday მაშინ 
+# დაპრინტეთ: "It's the weekend!", სხვა შემთხვევაში: "It's a working day!"
+day = input("Enter a day of the week: ").strip().lower()
 
-Distance2=int(input("მანძილი"))
-
-Distance3=int(input("Distance2*8"))/100
-
-
-
-# 6. მომხმარებელს შემოაყვანინეთ:
-#   1. გასავლელი მანძილი კილომეტრებში
-#   2. საწვავის ხარჯი ყოველ 100კმ-ზე
-#   3. ერთი ლიტრი საწვავის ფასი ლარებში (აქ მაინც დაუწიეთ ფასს)
-#   და გამოთვალეთ:
-#   A. რამდენ ლიტრ საწვავს დახარჯავს ამ მანძილის გავლაში
-#   B. რა დაუჯდება საწვავი
-#   ფორმულები:
-#   საწვავი = (მანძილი x ხარჯი) / 100
-#   ღირებულება = საწვავის რაოდენობა x ერთი ლიტრის ფასი
-#   მაგალითად:
-#   მანძილი = 200კმ
-#   ხარჯი = 7 ლიტრი (100კმ-ზე)
-#   საწვავის ფასი = 2₾
-#   დახარჯული საწვავი: (200 x 7) / 100 = 14 ლიტრი
-#   დახარჯული თანხა: 14 x 2 = 28₾
-
-# 1. მომხმარებელს შემოაყვანინეთ საჭირო მონაცემები
-distance = float(input("შეიყვანეთ გასავლელი მანძილი (კმ): "))
-consumption = float(input("შეიყვანეთ საწვავის ხარჯი ყოველ 100 კმ-ზე (ლიტრი): "))
-price_per_liter = float(input("შეიყვანეთ 1 ლიტრი საწვავის ფასი (ლარი): "))
-
-# 2. გამოთვლები ფორმულების მიხედვით
-# A. რამდენ ლიტრ საწვავს დახარჯავს
-fuel_needed = (distance * consumption) / 100
-
-# B. რა დაუჯდება საწვავი
-total_cost = fuel_needed * price_per_liter
-
-# 3. შედეგების გამოტანა
-print(f"\nაი თქვენი მოგზაურობის ანგარიში:")
-print(f"A. სულ დაგჭირდებათ: {fuel_needed:.2f} ლიტრი საწვავი")
-print(f"B. მგზავრობის ღირებულება: {total_cost:.2f} ₾")
+if day == "saturday" or day == "sunday":
+    print("It's the weekend!")
+else:
+    print("It's a working day!")
 
 
+# 4. მომხმარებელს შემოაყვანინეთ სრული გადასახადი, თუ ეს რიცხვი 100-ზე მეტია ან ტოლია და 
+# 500-ზე ნაკლებია დაუპრინტეთ: "You received a 10% discount!", სხვა შემთხვევაში: "No discount available!"
+total = float(input("Enter total bill: "))
+
+if total >= 100 and total < 500:
+    print("You received a 10% discount!")
+else:
+    print("No discount available!")
 
 
+# 5.მომხმარებელს შემოაყვანინეთ ტემპერატურა, თუ ეს რიცხვი ნაკლებია 0-ზე ან მეტია 
+# 35-ზე დაუპრინტეთ: "Extreme temperature!", სხვა შემთხვევაში: "Temperature is normal!"
+temperature = float(input("Enter temperature: "))
 
-# 7.
- მომხმარებელს შემოაყვანინეთ საათობრივი ანაზღაურება ლარებში და კვირის
-#  განმავლობაში ნამუშევარი საათების რაოდენობა და გამოთვალეთ ერთი კვირის
-#   ხელფასი
-
-# 1. მომხმარებელს შემოაყვანინეთ საათობრივი ტარიფი და ნამუშევარი საათები
-hourly_wage = float(input("შეიყვანეთ თქვენი საათობრივი ანაზღაურება (ლარი): "))
-hours_worked = float(input("შეიყვანეთ კვირის განმავლობაში ნამუშევარი საათები: "))
-
-# 2. კვირის ხელფასის გამოთვლა
-weekly_salary = hourly_wage * hours_worked
-
-# 3. შედეგის გამოტანა
-print(f"\nთქვენი ერთი კვირის ხელფასი შეადგენს: {weekly_salary:.2f} ₾")
+if temperature < 0 or temperature > 35:
+    print("Extreme temperature!")
+else:
+    print("Temperature is normal!")
 
 
+# 6. მომხმარებელს შემოაყვანინეთ რიცხვი, თუ ეს რიცხვი უნაშთოდ იყოფა 3-ზე ან 5-ზე დაპრინტეთ:
+#  "Special number!", სხვა შემთხვევაში: "Regular number!"
+number = int(input("Enter a number: "))
+
+if number % 3 == 0 or number % 5 == 0:
+    print("Special number!")
+else:
+    print("Regular number!")
 
 
-# 8. მომხმარებელს შემოაყვანინეთ თანხის რაოდენობა ლარებში და ადამიანების
-#  რაოდენობა, გამოთვალეთ რამდენი ლარი შეხვდება თითოეულ ადამიანს და
-#   რამდენი დარჩება
-
-# 1. მონაცემების შემოყვანა
-total_money = int(input("შეიყვანეთ თანხის რაოდენობა ლარებში (მთელი რიცხვი): "))
-people_count = int(input("შეიყვანეთ ადამიანების რაოდენობა: "))
-
-# 2. გამოთვლები
-money_per_person = total_money // people_count  # თითოეულის წილი
-money_left = total_money % people_count         # ნაშთი (რაც დარჩება)
-
-# 3. შედეგების გამოტანა
-print(f"\nგაყოფის შედეგი:")
-print(f"თითოეულ ადამიანს შეხვდება: {money_per_person} ₾")
-print(f"დარჩება (გაუყოფელი ნაშთი): {money_left} ₾")
-
-
-# 9. მომხმარებელს შემოაყვანინეთ სულ პროდუქტების ფასი და ფასდაკლების 
-# პროცენტი, გამოთვალეთ ფასდაკლების თანხა და საბოლოო ფასი
-#   ფასდაკლება = ფასი x პროცენტი / 100
-#   საბოლოო ფასი = საწყისი ფასი - ფასდაკლება
-
-# 1. მონაცემების შემოყვანა
-original_price = float(input("შეიყვანეთ პროდუქტების საწყისი ფასი (ლარი): "))
-discount_percent = float(input("შეიყვანეთ ფასდაკლების პროცენტი (%): "))
-
-# 2. გამოთვლები მოცემული ფორმულებით
-# ფასდაკლება = ფასი x პროცენტი / 100
-discount_amount = (original_price * discount_percent) / 100
-
-# საბოლოო ფასი = საწყისი ფასი - ფასდაკლება
-final_price = original_price - discount_amount
-
-# 3. შედეგების გამოტანა
-print(f"\nფასის დაანგარიშება:")
-print(f"ფასდაკლების თანხა: {discount_amount:.2f} ₾")
-print(f"საბოლოო გადასახდელი ფასი: {final_price:.2f} ₾")
-
-
-
-# 10. მომხმარებელს შემოაყვანინეთ წიგნის გვერდების რაოდენობა, რამდენ 
-# გვერდს კითხულობს ერთ დღეში და  გამოთვალეთ რამდენი დღე დასჭირდება
-#  წიგნის წასაკითხად
-
-import math
-
-# 1. მონაცემების შემოყვანა
-total_pages = int(input("შეიყვანეთ წიგნის გვერდების რაოდენობა: "))
-pages_per_day = int(input("რამდენ გვერდს კითხულობთ დღეში? "))
-
-# 2. დღეების რაოდენობის გამოთვლა (ამრგვალებს ზემოთ უახლოეს მთელამდე)
-days_needed = math.ceil(total_pages / pages_per_day)
-
-# 3. შედეგის გამოტანა
-print(f"\nწიგნის წასაკითხად დაგჭირდებათ: {days_needed} დღე")
+# 7.კომენტარის სახით მიუწერეთ თუ რა იქნება შედეგი(True/False):
+# A. not True or False and not True -> False
+#    (False or (False and False) -> False or False -> False)
+# B. True and not False or False -> True
+#    ((True and True) or False -> True or False -> True)
+# C. not (True or False) and True -> False
+#    ((not True) and True -> False and True -> False)
+# D. False or True and not (False or False) -> True
+#    (False or (True and (not False)) -> False or (True and True) -> False or True -> True)
+# E. not True and (False or True) or False -> False
+#    ((False and True) or False -> False or False -> False)
