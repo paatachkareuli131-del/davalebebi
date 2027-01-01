@@ -43,6 +43,3 @@ print(result)  # 10
 
 
 
-
-
-
